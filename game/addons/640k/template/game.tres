@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="GameInfo" format=3]
+
+[ext_resource type="Script" path="res://addons/640k/core/game_info.gd" id="1"]
+[ext_resource type="Script" path="res://addons/640k/core/game_control.gd" id="2"]
+[ext_resource type="Script" path="res://addons/640k/core/video_mode.gd" id="7"]
+[ext_resource type="Resource" path="res://addons/640k/palettes/vga.tres" id="3"]
+[ext_resource type="Resource" path="res://addons/640k/palettes/vga16.tres" id="4"]
+[ext_resource type="Resource" path="res://addons/640k/palettes/ega.tres" id="5"]
+[ext_resource type="Resource" path="res://addons/640k/palettes/cga.tres" id="6"]
+
+[sub_resource type="Resource" id="use"]
+script = ExtResource("2")
+action = "use"
+help = "OPEN, READ"
+label = "USE"
+spot = Vector2(-28, -30)
+size = 18.0
+color = 1
+
+[resource]
+script = ExtResource("1")
+title = "MY GAME"
+first_level = "res://levels/first.tscn"
+how_to_play = "Walk into things to pick them up.
+Press {use} in front of a door to open it."
+credits = "Made by me."
+video_modes = Array[ExtResource("7")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])
+controls = Array[ExtResource("2")]([SubResource("use")])

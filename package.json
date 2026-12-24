@@ -1,0 +1,18 @@
+{
+  "name": "640k-engine",
+  "version": "0.1.0",
+  "description": "A DOS-style game kit for Godot 4",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tools/dev/test.mjs",
+    "shoot": "node tools/dev/shoot.mjs",
+    "export": "node tools/dev/export.mjs",
+    "art": "node tools/art/bake.mjs",
+    "sound": "node tools/sound/bake.mjs"
+  },
+  "devDependencies": {
+    "three": "0.188.0",
+    "wasm-media-encoders": "0.7.0"
+  }
+}

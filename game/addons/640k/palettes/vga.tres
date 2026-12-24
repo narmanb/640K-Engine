@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="VideoMode" format=3]
+
+[ext_resource type="Script" path="res://addons/640k/core/video_mode.gd" id="1"]
+[ext_resource type="Texture2D" path="res://addons/640k/palettes/vga_colors.png" id="2"]
+[ext_resource type="Texture2D" path="res://addons/640k/palettes/vga_table.png" id="3"]
+
+[resource]
+script = ExtResource("1")
+name = "VGA 256 COLORS"
+palette = ExtResource("2")
+dither = 0.55
+patterns = 0
+noise = 0.3
+saturation = 1.0
+table = ExtResource("3")

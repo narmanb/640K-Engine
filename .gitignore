@@ -1,0 +1,8 @@
+node_modules/
+*.log
+.shots/
+build/
+game/.godot/
+game/android/
+*.keystore
+*.tmp

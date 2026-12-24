@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/drive.gd" id="1"]
+
+[node name="Drive" type="Node" groups=["640k_off"]]
+script = ExtResource("1")
