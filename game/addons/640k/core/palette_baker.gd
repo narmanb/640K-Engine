@@ -36,8 +36,17 @@ func bake(mode: VideoMode) -> Image:
 	_sat = mode.saturation
 	_steps = mode.patterns
 	_out.resize(N)
-	var id := WorkerThreadPool.add_group_task(_slice, N)
-	WorkerThreadPool.wait_for_group_task_completion(id)
+	# Threads of its own: with the WorkerThreadPool, Godot 4.8 now and then hangs
+	# when it is closed afterwards.
+	var hands := clampi(OS.get_processor_count(), 1, 8)
+	var threads: Array[Thread] = []
+	for i in hands:
+		threads.append(Thread.new())
+		threads[i].start(func():
+			for b in range(i, N, hands):
+				_slice(b))
+	for t in threads:
+		t.wait_to_finish()
 	var all := PackedByteArray()
 	for s in _out:
 		all.append_array(s)

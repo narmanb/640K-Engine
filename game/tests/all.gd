@@ -12,6 +12,9 @@ var _now := ""
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	# Asking Godot to quit while it is still starting up is sometimes forgotten.
+	for i in 3:
+		await get_tree().process_frame
 	Save.folder = "user://test_"
 	Save.enabled = false
 	Sfx.mute = true
