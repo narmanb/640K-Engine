@@ -10,7 +10,7 @@ extends Node3D
 ##     #.#        > < ^ v  where the player starts, and which way it looks
 ##     #X#        letters  whatever scene you give them in the list "things"
 
-@export_multiline var map := "#####\n#>..#\n#####":
+@export_multiline("monospace", "no_wrap") var map := "#####\n#>..#\n#####":
 	set(v): map = v; _again()
 ## Which scene each letter stands for, such as "K" for a key.
 @export var things: Dictionary[String, PackedScene] = {}:
