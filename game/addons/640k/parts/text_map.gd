@@ -139,9 +139,9 @@ func _piece(from: Vector2i) -> void:
 			var a := Vector3(x, 0, y) * tile
 			var e := tile
 			var h := height
-			quad.call(other_floors.get(letter(c), floor_picture), a, a + Vector3(0, 0, e), a + Vector3(e, 0, e), a + Vector3(e, 0, 0), Vector3.UP)
+			quad.call(other_floors.get(letter(c), floor_picture), a, a + Vector3(e, 0, 0), a + Vector3(e, 0, e), a + Vector3(0, 0, e), Vector3.UP)
 			if ceiling_picture:
-				quad.call(ceiling_picture, a + Vector3(0, h, e), a + Vector3(0, h, 0), a + Vector3(e, h, 0), a + Vector3(e, h, e), Vector3.DOWN)
+				quad.call(ceiling_picture, a + Vector3(0, h, e), a + Vector3(e, h, e), a + Vector3(e, h, 0), a + Vector3(0, h, 0), Vector3.DOWN)
 			var mid := a + Vector3(e, 0, e) * 0.5
 			for side in SIDES:
 				if not is_wall(c + side):

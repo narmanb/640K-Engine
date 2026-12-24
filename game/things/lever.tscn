@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://things/lever.gd" id="script"]
+[ext_resource type="PackedScene" path="res://models/lever.glb" id="model"]
+
+[sub_resource type="BoxShape3D" id="shape0"]
+size = Vector3(0.6, 1, 0.5)
+
+[node name="Lever" type="StaticBody3D"]
+script = ExtResource("script")
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -1.0)
+shape = SubResource("shape0")

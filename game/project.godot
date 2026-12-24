@@ -4,7 +4,7 @@ config_version=5
 
 [application]
 
-config/name="640K SAMPLE"
+config/name="THE GRIMBLE CELLARS"
 config/version="0.1.0"
 run/main_scene="res://addons/640k/start.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
@@ -82,6 +82,15 @@ fire={
 jump={
 "deadzone": 0.5,
 "events": [Object(InputEventKey,"physical_keycode":74), Object(InputEventJoypadButton,"device":-1,"button_index":1)]
+}
+
+map={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":77), Object(InputEventKey,"physical_keycode":4194306), Object(InputEventJoypadButton,"device":-1,"button_index":3)]
+}
+scroll={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":82), Object(InputEventMouseButton,"button_index":2), Object(InputEventJoypadButton,"device":-1,"button_index":1)]
 }
 
 [physics]

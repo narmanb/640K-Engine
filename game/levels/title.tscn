@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/640k/parts/text_map.gd" id="map"]
+[ext_resource type="Script" path="res://levels/title.gd" id="title"]
+[ext_resource type="Texture2D" path="res://addons/640k/pictures/wall_blocks.png" id="wall"]
+[ext_resource type="Texture2D" path="res://addons/640k/pictures/floor_slabs.png" id="floor"]
+[ext_resource type="Texture2D" path="res://addons/640k/pictures/ceiling_stone.png" id="ceiling"]
+[ext_resource type="PackedScene" path="res://things/torch.tscn" id="torch"]
+[ext_resource type="PackedScene" path="res://models/barrel.glb" id="barrel"]
+[ext_resource type="PackedScene" path="res://models/cask.glb" id="cask"]
+
+[sub_resource type="Environment" id="air"]
+background_mode = 1
+background_color = Color(0.02, 0.01, 0.05, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.5, 0.45, 0.75, 1)
+ambient_light_energy = 1.2
+fog_enabled = true
+fog_light_color = Color(0.03, 0.02, 0.09, 1)
+fog_density = 0.016
+
+[node name="Title" type="Node3D"]
+script = ExtResource("title")
+
+[node name="Air" type="WorldEnvironment" parent="."]
+environment = SubResource("air")
+
+[node name="Map" type="Node3D" parent="."]
+script = ExtResource("map")
+map = "#######
+#t...t#
+#.....#
+#.....#
+#t...t#
+##...##
+##...##"
+things = Dictionary[String, PackedScene]({
+"t": ExtResource("torch")
+})
+walls = Array[Texture2D]([ExtResource("wall")])
+floor_picture = ExtResource("floor")
+ceiling_picture = ExtResource("ceiling")
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.75, 1.3, 11.5)
+fov = 62.0
+
+[node name="Barrel" parent="." instance=ExtResource("barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 0, 6.4)
+
+[node name="Barrel2" parent="." instance=ExtResource("barrel")]
+transform = Transform3D(0.8, 0, 0.6, 0, 1, 0, -0.6, 0, 0.8, 5.5, 0, 5.6)
+
+[node name="Cask" parent="." instance=ExtResource("cask")]
+transform = Transform3D(0.97, 0, -0.24, 0, 1, 0, 0.24, 0, 0.97, 10.6, 0, 7.2)

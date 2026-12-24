@@ -12,6 +12,6 @@ const a = process.argv.slice(2), opt = (k, d) => { const i = a.indexOf('--' + k)
 const size = opt('size', '640x480'), limit = Number(opt('limit', 100)), fresh = a.includes('--import');
 if (!a.length) { console.log('See the top of tools/dev/shoot.mjs for what to type.'); process.exit(2); }
 if (fresh) { a.splice(a.indexOf('--import'), 1); console.log((await importAll()).slice(0, 20).join('\n')); }
-const { lines, code } = await run(['res://tests/drive.tscn', '--', ...a], { screen: true, size, limit });
+const { lines, code } = await run(['res://tests/drive.tscn', '--', `size ${size.replace('x', ' ')};`, ...a], { screen: true, size, limit });
 console.log(lines.map((l) => l.slice(0, 200)).join('\n'));
 process.exit(code ?? 1);

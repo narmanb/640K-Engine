@@ -14,6 +14,7 @@ export function writeGlb(file, nodes) {
     const m = { name, pbrMetallicRoughness: { metallicFactor: 0, roughnessFactor: 1 } };
     if (name === 'glow') { m.pbrMetallicRoughness.baseColorFactor = [0, 0, 0, 1]; m.emissiveFactor = [1, 1, 1]; m.emissiveTexture = texture('colors.png'); }
     else m.pbrMetallicRoughness.baseColorTexture = texture(name === 'paint' ? 'colors.png' : `../addons/640k/pictures/${name}.png`);
+    if (name === 'web') { m.alphaMode = 'MASK'; m.alphaCutoff = 0.5; m.doubleSided = true; }
     mats.push(m); return mats.length - 1;
   };
   const put = (typed, target) => {

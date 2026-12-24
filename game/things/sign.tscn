@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/640k/parts/sign.gd" id="script"]
+[ext_resource type="PackedScene" path="res://models/sign.glb" id="model"]
+
+[sub_resource type="BoxShape3D" id="shape0"]
+size = Vector3(1.0, 1.3, 0.4)
+
+[node name="Sign" type="StaticBody3D"]
+script = ExtResource("script")
+heading = "A NOTE FROM GRIMBLE"
+words = "Whoever you are: go home. If you will not, press {fire} to use the whip I left you. It clears webs, breaks rotten walls and hurts rats.
+
+Gems keep you alive. Every bite costs one, and with none left the next bite is the last.
+
+The way down is behind two locked doors. Do not trust the barrels.
+
+If you get lost, press {map} and look at this place the way we used to: from above, in letters."
+
+[node name="Model" parent="." instance=ExtResource("model")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.6)
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, -0.6)
+shape = SubResource("shape0")

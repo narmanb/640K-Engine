@@ -42,5 +42,13 @@ export const ICONS = {
     return c.px;
   },
 };
+/** Small pictures for the sample game's score panel, written to game/pictures. */
+const T = { '.': null, k: '#000000', w: '#ffffff', c: '#55ffff', t: '#00aaaa', y: '#ffff55', o: '#aa5500', p: '#ff55ff', m: '#aa00aa', r: '#aa0000', g: '#aaaaaa' };
+export const SMALL = {
+  hud_gem: ['...kkkk...', '..kwwcck..', '.kwwccctk.', 'kwwcccccck', 'kkkkkkkkkk', 'ktwccccttk', '.ktwcctk..', '..ktwtk...', '...ktk....', '....k.....'],
+  hud_key: ['..kkk.....', '.kyyyk....', 'kywkoyk...', 'kyk.kykkkk', 'kyk.kyyyyk', 'kyokoyoooy', '.kyyykkyky', '..kkk.kykk', '......kk..', '..........'],
+  hud_scroll: ['.kkkkkkkk.', 'kmkwwwwkmk', '.kkwwwwkk.', '..kwggwk..', '..krrrrk..', '..kwwwwk..', '..kwggwk..', '.kkwwwwkk.', 'kmkwwwwkmk', '.kkkkkkkk.'],
+};
+export const small = (name) => SMALL[name].map((row) => [...row].map((c) => (T[c] ? [...hex(T[c]), 255] : [0, 0, 0, 0])));
 export const ICON_SIZE = S;
 export const icon = (name) => ICONS[name]().map(hex);

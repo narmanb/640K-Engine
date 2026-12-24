@@ -107,7 +107,7 @@ func _settings() -> void:
 
 ## A window in the shape of an old screen, as big as the desktop has room for.
 func _fit_window() -> void:
-	if OS.has_feature("mobile") or OS.has_feature("web") or DisplayServer.get_name() == "headless" or Engine.is_embedded_in_editor() or "--resolution" in OS.get_cmdline_args():
+	if OS.has_feature("mobile") or OS.has_feature("web") or DisplayServer.get_name() == "headless" or Engine.is_embedded_in_editor():
 		return
 	var room := DisplayServer.screen_get_usable_rect(get_window().current_screen)
 	var k := floorf(minf(room.size.x * 0.96 / 320.0, room.size.y * 0.94 / 240.0) * 4.0) / 4.0
@@ -410,8 +410,10 @@ func lose(words := "") -> void:
 func win(words := "THE END") -> void:
 	if level == null:
 		return
-	Save.forget()
-	_clear.call_deferred()
 	var s := Pages.new("", words, true)
 	s.over.connect(title.bind(true), CONNECT_DEFERRED)
-	ui.open.call_deferred(s)
+	# Not at once: the level that says so may still need its data this moment.
+	(func():
+		_clear()
+		Save.forget()
+		ui.open(s)).call_deferred()

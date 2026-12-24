@@ -361,6 +361,16 @@ func test_text_map() -> void:
 		if str(c.name).ends_with("_5_2"): k = c
 	check(d and absf(angle_difference(d.rotation.y, PI / 2)) < 0.01, "a door stands across its corridor")
 	check(k and m.middle(Vector2i(5, 2)).is_equal_approx(k.global_position), "a key lies in the middle of its place")
+	# Seen from the inside, every surface has to face the room.
+	var faces := 0
+	for c in m.get_children():
+		if c is MeshInstance3D:
+			for s in c.mesh.get_surface_count():
+				var a: Array = c.mesh.surface_get_arrays(s)
+				for i in range(0, a[Mesh.ARRAY_VERTEX].size(), 3):
+					var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+					faces += 0 if Plane(v[i], v[i + 1], v[i + 2]).normal.dot(a[Mesh.ARRAY_NORMAL][i]) > 0.9 else 1
+	check(faces == 0, "no surface is inside out: %d are" % faces)
 	check(m.is_wall(Vector2i(3, 2)) and m.is_wall(Vector2i(-1, 50)) and not m.is_wall(Vector2i(4, 1)), "it knows its walls")
 	m.map = "###\n#?#\n###"
 	check(m._get_configuration_warnings().size() == 1, "an unknown letter is pointed out")

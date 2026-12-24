@@ -1,0 +1,112 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/cellar.gd" id="level"]
+[ext_resource type="Script" path="res://addons/640k/parts/text_map.gd" id="map"]
+[ext_resource type="Script" path="res://levels/above.gd" id="above"]
+[ext_resource type="PackedScene" path="res://levels/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://things/adventurer.tscn" id="player"]
+[ext_resource type="Texture2D" path="res://addons/640k/pictures/wall_blocks.png" id="wall"]
+[ext_resource type="Texture2D" path="res://addons/640k/pictures/wall_dark_bricks.png" id="wall_dark_bricks"]
+[ext_resource type="Texture2D" path="res://addons/640k/pictures/wall_sand_bricks.png" id="wall_sand_bricks"]
+[ext_resource type="Texture2D" path="res://addons/640k/pictures/wall_planks.png" id="wall_planks"]
+[ext_resource type="Texture2D" path="res://addons/640k/pictures/wall_rubble.png" id="wall_rubble"]
+[ext_resource type="Texture2D" path="res://addons/640k/pictures/floor_slabs.png" id="floor"]
+[ext_resource type="Texture2D" path="res://addons/640k/pictures/ceiling_stone.png" id="ceiling"]
+[ext_resource type="Texture2D" path="res://addons/640k/pictures/water.png" id="water"]
+[ext_resource type="PackedScene" path="res://things/barrel.tscn" id="barrel"]
+[ext_resource type="PackedScene" path="res://things/cask.tscn" id="cask"]
+[ext_resource type="PackedScene" path="res://things/chest.tscn" id="chest"]
+[ext_resource type="PackedScene" path="res://things/door.tscn" id="door"]
+[ext_resource type="PackedScene" path="res://things/gate.tscn" id="gate"]
+[ext_resource type="PackedScene" path="res://things/gem.tscn" id="gem"]
+[ext_resource type="PackedScene" path="res://things/hollow.tscn" id="hollow"]
+[ext_resource type="PackedScene" path="res://things/key.tscn" id="key"]
+[ext_resource type="PackedScene" path="res://things/lever.tscn" id="lever"]
+[ext_resource type="PackedScene" path="res://things/pad.tscn" id="pad"]
+[ext_resource type="PackedScene" path="res://things/rat.tscn" id="rat"]
+[ext_resource type="PackedScene" path="res://things/rubble.tscn" id="rubble"]
+[ext_resource type="PackedScene" path="res://things/scroll.tscn" id="scroll"]
+[ext_resource type="PackedScene" path="res://things/sign.tscn" id="sign"]
+[ext_resource type="PackedScene" path="res://things/stairs.tscn" id="stairs"]
+[ext_resource type="PackedScene" path="res://things/torch.tscn" id="torch"]
+[ext_resource type="PackedScene" path="res://things/web.tscn" id="web"]
+
+[sub_resource type="Environment" id="air"]
+background_mode = 1
+background_color = Color(0.02, 0.01, 0.05, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.5, 0.45, 0.75, 1)
+ambient_light_energy = 1.2
+fog_enabled = true
+fog_light_color = Color(0.03, 0.02, 0.09, 1)
+fog_density = 0.016
+
+[node name="Cellar" type="Node3D"]
+script = ExtResource("level")
+
+[node name="Air" type="WorldEnvironment" parent="."]
+environment = SubResource("air")
+
+[node name="Map" type="Node3D" parent="."]
+script = ExtResource("map")
+map = "##############222222223333333333333333
+#>..t#..t..o.#~~~~u~~~3t.*.....*.t..C3
+#....#.*...r.#~~*~~~~~3..............3
+#..i.w.......#~~~~r~~~3.*..r...c...*.3
+#t...#..o..*.D~~~~~~*~3..............3
+#....#.t.....#~~K~~~S~3t...o.....o..t3
+##%###.......#22222222########G#######
+#S*T##o.....tw...*....X....r....*....#
+##########.####.####################.#
+4t.o.....o...4......5..t#t..o....c...#
+4.o..c.....o.4.5555.5.5.#............#
+4....4...4...4.5*..r5.5*#..*.....*...#
+4.*..4...4.*.4.5.5555.55#.o........o.#
+4....4...4...4.X...c....#######D######
+4.o..........4.5555555.5#t..*.....*..2
+4....c...r..o4.....r....#............2
+4..4.....4...4555.55555.#..r......r..2
+4t.4..K..4.*t4L...5T.X..#o....E....o.2
+444444444444445555555555#2222222222222"
+things = Dictionary[String, PackedScene]({
+"*": ExtResource("gem"),
+"K": ExtResource("key"),
+"S": ExtResource("scroll"),
+"C": ExtResource("chest"),
+"T": ExtResource("pad"),
+"E": ExtResource("stairs"),
+"D": ExtResource("door"),
+"G": ExtResource("gate"),
+"L": ExtResource("lever"),
+"i": ExtResource("sign"),
+"o": ExtResource("barrel"),
+"w": ExtResource("web"),
+"X": ExtResource("rubble"),
+"%": ExtResource("hollow"),
+"t": ExtResource("torch"),
+"u": ExtResource("torch"),
+"r": ExtResource("rat"),
+"c": ExtResource("cask")
+})
+player = ExtResource("player")
+walls = Array[Texture2D]([ExtResource("wall"), ExtResource("wall_dark_bricks"), ExtResource("wall_sand_bricks"), ExtResource("wall_planks"), ExtResource("wall_rubble")])
+floor_picture = ExtResource("floor")
+ceiling_picture = ExtResource("ceiling")
+other_floors = Dictionary[String, Texture2D]({
+"u": ExtResource("water"),
+"~": ExtResource("water")
+})
+
+[node name="Above" type="CanvasLayer" parent="."]
+layer = 11
+visible = false
+
+[node name="Text" type="Control" parent="Above"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 320.0
+offset_bottom = 200.0
+mouse_filter = 2
+script = ExtResource("above")
+
+[node name="Hud" parent="." instance=ExtResource("hud")]

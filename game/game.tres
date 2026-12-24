@@ -8,21 +8,66 @@
 [ext_resource type="Resource" path="res://addons/640k/palettes/ega.tres" id="5"]
 [ext_resource type="Resource" path="res://addons/640k/palettes/cga.tres" id="6"]
 
+[sub_resource type="Resource" id="whip"]
+script = ExtResource("2")
+action = "fire"
+help = "CRACK THE WHIP"
+label = "WHIP"
+spot = Vector2(-28, -34)
+size = 20.0
+color = 1
+
 [sub_resource type="Resource" id="use"]
 script = ExtResource("2")
 action = "use"
-help = "OPEN, READ"
+help = "OPEN, READ, PULL"
 label = "USE"
-spot = Vector2(-28, -30)
-size = 18.0
-color = 1
+spot = Vector2(-68, -22)
+size = 15.0
+color = 3
+
+[sub_resource type="Resource" id="map"]
+script = ExtResource("2")
+action = "map"
+help = "SEE IT FROM ABOVE"
+label = "MAP"
+spot = Vector2(-20, -78)
+size = 13.0
+color = 4
+
+[sub_resource type="Resource" id="scroll"]
+script = ExtResource("2")
+action = "scroll"
+help = "READ A SCROLL"
+label = "SCROLL"
+spot = Vector2(-58, -62)
+size = 14.0
+color = 5
 
 [resource]
 script = ExtResource("1")
-title = "640K SAMPLE"
-first_level = "res://levels/first.tscn"
-how_to_play = "Walk into things to pick them up.
-Press {use} in front of a door to open it."
-credits = "Made by me."
+title = "THE GRIMBLE CELLARS"
+subtitle = "SAMPLE GAME FOR THE 640K ENGINE"
+version = "0.1.0"
+command = "GRIMBLE.EXE"
+first_level = "res://levels/cellar.tscn"
+loading_lines = PackedStringArray("PRETENDING TO USE THE DISK", "LIGHTING TORCHES", "ROLLING OUT THE BARRELS", "FEEDING THE RATS")
+title_scene = "res://levels/title.tscn"
+title_music = "title"
+story = "For thirty years old Grimble's cellar was flat.
+
+You saw it from above, in letters: a diamond was a gem, a face was you, and anything else was probably hungry.
+
+Tonight you went down the stairs instead."
+how_to_play = "GEMS keep you alive. Every bite costs one.
+KEYS open one door each.
+SCROLLS take you to somewhere you have been.
+CRACKED WALLS and webs give way to the whip: {fire}.
+{map} shows the cellar from above, as it used to be. You can play like that too."
+credits = "THE GRIMBLE CELLARS
+
+A small sample to take apart: its level is typed as text in levels/cellar.tscn, and everything in it is in the folder things.
+
+With a deep bow to the top-down treasure hunts of the old shareware days."
 video_modes = Array[ExtResource("7")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])
-controls = Array[ExtResource("2")]([SubResource("use")])
+controls = Array[ExtResource("2")]([SubResource("whip"), SubResource("use"), SubResource("map"), SubResource("scroll")])

@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://things/creep.gd" id="script"]
+[ext_resource type="PackedScene" path="res://models/rat.glb" id="model"]
+
+[node name="Rat" type="Node3D"]
+script = ExtResource("script")
+beat = 0.62
+pause = 0.12
+
+[node name="Model" parent="." instance=ExtResource("model")]

@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://things/gate.gd" id="script"]
+[ext_resource type="PackedScene" path="res://models/gate.glb" id="model"]
+
+[sub_resource type="BoxShape3D" id="shape0"]
+size = Vector3(2.5, 2.5, 0.2)
+
+[node name="Gate" type="AnimatableBody3D" groups=["solid", "gate"]]
+script = ExtResource("script")
+slide = Vector3(0, 2.3, 0)
+seconds = 1.6
+sound = "gate"
+
+[node name="Model" parent="." instance=ExtResource("model")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+shape = SubResource("shape0")

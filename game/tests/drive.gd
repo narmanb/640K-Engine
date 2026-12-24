@@ -38,6 +38,9 @@ func _finger(p: Vector2, down: bool, i := 0) -> void:
 
 func _do(w: PackedStringArray) -> void:
 	match w[0]:
+		"size": # size <wide> <high>, of the window
+			get_window().size = Vector2i(int(w[1]), int(w[2]))
+			await _wait(0.1)
 		"boot": Kit.switch_on()
 		"title": Kit.title(w.size() > 1)
 		"play": # play <scene> [place to start]

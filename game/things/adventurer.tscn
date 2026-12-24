@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://addons/640k/parts/first_person.tscn" id="walker"]
+[ext_resource type="Script" path="res://things/adventurer.gd" id="script"]
+[ext_resource type="PackedScene" path="res://models/whip.glb" id="whip"]
+
+[sub_resource type="StandardMaterial3D" id="leather"]
+albedo_color = Color(0.72, 0.4, 0.2, 1)
+cull_mode = 2
+
+[node name="Adventurer" instance=ExtResource("walker")]
+script = ExtResource("script")
+
+[node name="Whip" parent="Head/Camera" instance=ExtResource("whip")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27, -0.25, -0.5)
+
+[node name="Lash" type="MeshInstance3D" parent="Head/Camera"]
+material_override = SubResource("leather")
+cast_shadow = 0
+
+[node name="Lamp" type="OmniLight3D" parent="Head"]
+light_color = Color(0.75, 0.8, 1, 1)
+light_energy = 2.2
+omni_range = 9.0

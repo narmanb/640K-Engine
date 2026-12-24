@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://things/creep.gd" id="script"]
+[ext_resource type="PackedScene" path="res://models/cask.glb" id="model"]
+
+[node name="Cask" type="Node3D"]
+script = ExtResource("script")
+beat = 0.95
+pause = 0.25
+toughness = 3
+notices_at = 3
+hides = true
+cry = "smash"
+
+[node name="Model" parent="." instance=ExtResource("model")]

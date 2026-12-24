@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://things/torch.gd" id="script"]
+[ext_resource type="PackedScene" path="res://models/torch.glb" id="model"]
+[ext_resource type="Script" path="res://addons/640k/parts/flicker.gd" id="flicker"]
+
+[node name="Torch" type="Node3D"]
+script = ExtResource("script")
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, -0.75)
+light_color = Color(1, 0.66, 0.34, 1)
+light_energy = 8.0
+omni_range = 10.0
+omni_attenuation = 0.9
+script = ExtResource("flicker")
+amount = 0.25

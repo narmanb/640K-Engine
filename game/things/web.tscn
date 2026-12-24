@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://things/breakable.gd" id="script"]
+[ext_resource type="PackedScene" path="res://models/web.glb" id="model"]
+
+[sub_resource type="BoxShape3D" id="shape0"]
+size = Vector3(2.5, 2.5, 0.3)
+
+[node name="Web" type="StaticBody3D"]
+script = ExtResource("script")
+sound = "shuffle"
+dust = Color(0.75, 0.75, 0.85, 1)
+pieces = 10
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+shape = SubResource("shape0")

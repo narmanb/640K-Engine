@@ -23,7 +23,7 @@ const DULL = /^Godot Engine|^OpenGL API|^\s*$|V-Sync|gl_manager|ObjectDB instanc
 const calm = (lines) => { const seen = new Map(); return lines.filter((l) => { const n = (seen.get(l) ?? 0) + 1; seen.set(l, n); return n < 3; }); };
 
 /** Run Godot on the project. Resolves to { code, lines, secs }. */
-export function run(args, { screen = false, size = '640x480', limit = 120, cwd = root, env = {}, game: dir = game } = {}) {
+export function run(args, { screen = false, size = '640x480', limit = 120, cwd = root, env = {}, game: dir = game, stop = null } = {}) {
   const all = ['--path', dir, ...(screen ? ['--audio-driver', 'Dummy', '--resolution', size] : ['--headless']), ...args];
   let cmd = godot, argv = all;
   if (screen && process.platform === 'linux' && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY) { // a machine with no screen
@@ -31,7 +31,7 @@ export function run(args, { screen = false, size = '640x480', limit = 120, cwd =
   }
   return new Promise((done) => {
     const t0 = Date.now(), p = spawn(cmd, argv, { cwd, env: { ...process.env, ...env } }); let out = '';
-    p.stdout.on('data', (d) => { out += d; }); p.stderr.on('data', (d) => { out += d; });
+    p.stdout.on('data', (d) => { out += d; }); p.stderr.on('data', (d) => { out += d; if (stop?.test(d)) p.kill('SIGKILL'); });
     const kill = setTimeout(() => { out += `\nFAIL took longer than ${limit} s\n`; p.kill('SIGKILL'); }, limit * 1000);
     p.on('error', (e) => { clearTimeout(kill); done({ code: 1, lines: ['FAIL ' + e.message], secs: 0 }); });
     p.on('close', (code) => { clearTimeout(kill); done({ code, lines: calm(out.split(/\r?\n/).filter((l) => !DULL.test(l))), secs: (Date.now() - t0) / 1000 }); });

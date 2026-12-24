@@ -7,7 +7,7 @@ import { writePng } from './png.js';
 import { rampColor, RAMP_COUNT, R } from './palette.js';
 import { PICTURES, paint, TS } from './textures.js';
 import { GLYPHS } from './font.js';
-import { ICONS, ICON_SIZE, icon } from './icons.js';
+import { ICONS, ICON_SIZE, SMALL, icon, small } from './icons.js';
 
 const game = path.resolve(import.meta.dirname, '../../game'), want = process.argv.slice(2), on = (k) => !want.length || want.includes(k);
 const dir = (d) => { const p = path.join(game, d); fs.mkdirSync(p, { recursive: true }); return p; };
@@ -46,4 +46,9 @@ if (on('icons')) for (const name of Object.keys(ICONS)) {
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) px.set(pic[Math.floor(y / k) * ICON_SIZE + Math.floor(x / k)], (y * N + x) * 3);
   dir(path.dirname(name)); writePng(path.join(game, name), N, N, px);
   console.log(name);
+}
+if (on('icons')) for (const name of Object.keys(SMALL)) {
+  const p = small(name), px = new Uint8Array(p.length * p[0].length * 4);
+  p.flat().forEach((c, i) => px.set(c, i * 4));
+  writePng(path.join(dir('pictures'), name + '.png'), p[0].length, p.length, px, 4);
 }

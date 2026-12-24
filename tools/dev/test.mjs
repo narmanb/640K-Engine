@@ -5,11 +5,12 @@ import os from 'node:os';
 import path from 'node:path';
 import { importAll, pool, root, run } from './godot.mjs';
 
-const T = (name, scene, ...args) => ({ name, go: () => run(['--fixed-fps', '60', `res://tests/${scene}.tscn`, ...(args.length ? ['--', ...args] : [])], { limit: 170 }) });
+const T = (name, scene, ...args) => ({ name, go: () => run(['--fixed-fps', '60', `res://tests/${scene}.tscn`, ...(args.length ? ['--', ...args] : [])], { limit: 100, stop: /Failed to load script/ }) });
 const jobs = [
   T('engine 1', 'all', 'start', 'menus', 'walk', 'things', 'pause', 'words'),
   T('engine 2', 'all', 'saving', 'levels', 'touch', 'text_map', 'flat_game', 'window', 'front_layers', 'sounds', 'names'),
   T('engine 3', 'all', 'colors'),
+  ...['shortest_way', 'everything', 'beasts', 'above', 'monkey'].map((n) => T('sample ' + n.replace('_', ' '), 'sample', n)),
   { name: 'new game', go: freshGame },
 ];
 
@@ -36,6 +37,7 @@ await pool(todo, Math.max(1, Math.min(6, os.cpus().length)), async (job) => {
   const fails = lines.filter((l) => /FAIL|SCRIPT ERROR|SHADER ERROR|Parse Error|^ERROR/.test(l)), ok = code === 0 && !fails.length && lines.some((l) => /RESULT PASS/.test(l));
   if (!ok) bad++;
   console.log((ok ? 'ok' : 'FAILED').padEnd(8), job.name.padEnd(16), `${secs.toFixed(0)} s`.padEnd(6), (lines.join(' ').match(/RESULT \w+: (.*? checks)/) || ['', ''])[1]);
+  for (const l of lines) if (/^  \S/.test(l) && !/^  at/.test(l)) console.log('        ' + l.trim());
   if (!ok) console.log((fails.length ? fails : lines.slice(-6)).slice(0, 12).map((l) => '      ' + l).join('\n'));
 });
 console.log(bad ? `${bad} of ${todo.length} FAILED` : `all ${todo.length} fine`, `in ${((Date.now() - t0) / 1000).toFixed(0)} s`);
